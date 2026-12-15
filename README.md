@@ -225,19 +225,19 @@ Code0 was used as an AI-assisted development tool to review the application, ide
 
 ### 1. Main Dashboard
 
-![StockPilot Dashboard](./screenshots/01-dashboard.png)
+![StockPilot Dashboard](https://raw.githubusercontent.com/Krish123-prasa/StockPilot/main/screenshots/01-dashboard.png)
 
 ### 2. Add Product
 
-![Add Product](./screenshots/02-add-product.png)
+![Add Product](https://raw.githubusercontent.com/Krish123-prasa/StockPilot/main/screenshots/02-add-product.png)
 
 ### 3. Update Product
 
-![Update Product](./screenshots/03-update-product.png)
+![Update Product](https://raw.githubusercontent.com/Krish123-prasa/StockPilot/main/screenshots/03-update-product.png)
 
 ### 4. Validation and Error Handling
 
-![Validation](./screenshots/04-validation.png)
+![Validation](https://raw.githubusercontent.com/Krish123-prasa/StockPilot/main/screenshots/04-validation.png)
 
 ## Future Enhancements
 
