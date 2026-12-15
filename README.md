@@ -1,4 +1,3 @@
-
 # StockPilot – Inventory Management System
 
 ## Project Overview
@@ -19,15 +18,15 @@ StockPilot is a MERN stack-based inventory management application that allows us
 
 ## Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| MongoDB Atlas | Cloud database |
-| Express.js | Backend framework |
-| React.js | Frontend library |
-| Node.js | JavaScript runtime |
-| Mongoose | MongoDB object modelling |
-| Axios | API communication |
-| CSS | Frontend styling |
+| Technology    | Purpose                  |
+| ------------- | ------------------------ |
+| MongoDB Atlas | Cloud database           |
+| Express.js    | Backend framework        |
+| React.js      | Frontend library         |
+| Node.js       | JavaScript runtime       |
+| Mongoose      | MongoDB object modelling |
+| Axios         | API communication        |
+| CSS           | Frontend styling         |
 
 ## Project Structure
 
@@ -128,23 +127,23 @@ http://localhost:5173
 
 Base URL: `http://localhost:5000/api/products`
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/` | Create a new product |
-| GET | `/` | Retrieve all products |
-| GET | `/:id` | Retrieve a product by ID |
-| PUT | `/:id` | Update an existing product |
-| DELETE | `/:id` | Delete a product |
+| Method | Endpoint | Description                |
+| ------ | -------- | -------------------------- |
+| POST   | `/`      | Create a new product       |
+| GET    | `/`      | Retrieve all products      |
+| GET    | `/:id`   | Retrieve a product by ID   |
+| PUT    | `/:id`   | Update an existing product |
+| DELETE | `/:id`   | Delete a product           |
 
 ## Product Data Fields
 
-| Field | Description |
-|---|---|
-| name | Product name |
-| sku | Unique product identifier |
-| category | Product category |
-| price | Product price |
-| quantity | Available stock quantity |
+| Field       | Description                  |
+| ----------- | ---------------------------- |
+| name        | Product name                 |
+| sku         | Unique product identifier    |
+| category    | Product category             |
+| price       | Product price                |
+| quantity    | Available stock quantity     |
 | description | Optional product description |
 
 ## Validation and Error Handling
@@ -183,10 +182,12 @@ Code0 was used as an AI-assisted development tool to review the application, ide
 ### Task 1: Product Schema Review
 
 **Code0 Contribution:**
+
 - Reviewed the Mongoose product schema.
 - Identified considerations involving unique SKU indexes, default quantity values, and fractional stock quantities.
 
 **Independent Verification and Outcome:**
+
 - Reviewed the suggestions against the application requirements.
 - Ensured quantity validation accepts only non-negative integers in the backend controller.
 - Verified duplicate SKU handling through MongoDB duplicate-key error handling.
@@ -194,11 +195,13 @@ Code0 was used as an AI-assisted development tool to review the application, ide
 ### Task 2: Backend Controller Review
 
 **Code0 Contribution:**
+
 - Reviewed product CRUD controller functions.
 - Identified missing request-body validation and string type checks.
 - Suggested improvements to MongoDB ObjectId validation and duplicate SKU error handling.
 
 **Independent Verification and Outcome:**
+
 - Implemented request-body and field-type validation.
 - Improved product ID validation.
 - Tested valid product creation, duplicate SKU rejection, fractional quantity rejection, and invalid field types.
@@ -206,10 +209,12 @@ Code0 was used as an AI-assisted development tool to review the application, ide
 ### Task 3: Frontend Code Review
 
 **Code0 Contribution:**
+
 - Reviewed React state management and API handling.
 - Identified improvements related to loading states, repeated delete requests, API response validation, error messages, and form accessibility.
 
 **Independent Verification and Outcome:**
+
 - Improved data-fetching state management using `useCallback`.
 - Added loading and refreshing indicators.
 - Added delete request handling to prevent repeated submissions.
@@ -220,19 +225,19 @@ Code0 was used as an AI-assisted development tool to review the application, ide
 
 ### 1. Main Dashboard
 
-![StockPilot Dashboard](screenshots/01-dashboard.png)
+![StockPilot Dashboard](./screenshots/01-dashboard.png)
 
 ### 2. Add Product
 
-![Add Product](screenshots/02-add-product.png)
+![Add Product](./screenshots/02-add-product.png)
 
 ### 3. Update Product
 
-![Update Product](screenshots/03-update-product.png)
+![Update Product](./screenshots/03-update-product.png)
 
 ### 4. Validation and Error Handling
 
-![Validation](screenshots/04-validation.png)
+![Validation](./screenshots/04-validation.png)
 
 ## Future Enhancements
 
