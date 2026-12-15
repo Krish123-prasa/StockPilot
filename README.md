@@ -236,8 +236,6 @@ Code0 was used as an AI-assisted development and code-review tool during the pro
 
 ## Screenshots
 
-## Screenshots
-
 ### 1. Main Dashboard
 ![StockPilot Dashboard](screenshots/01-dashboard.png)
 
