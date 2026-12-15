@@ -142,6 +142,7 @@ th {
 
 .form-section h2 {
     margin-bottom: 20px;
+    color:black
 }
 
 .form-grid {
@@ -156,6 +157,7 @@ th {
     border: 1px solid #cbd5e1;
     border-radius: 6px;
     font-size: 14px;
+    background:wheat
 }
 
 .form-buttons {
