@@ -236,7 +236,19 @@ Code0 was used as an AI-assisted development and code-review tool during the pro
 
 ## Screenshots
 
-Add application screenshots to a `screenshots/` folder and include them here.
+## Screenshots
+
+### 1. Main Dashboard
+![StockPilot Dashboard](screenshots/01-dashboard.png)
+
+### 2. Add Product
+![Add Product](screenshots/02-add-product.png)
+
+### 3. Update Product
+![Update Product](screenshots/03-update-product.png)
+
+### 4. Validation and Error Handling
+![Validation](screenshots/04-validation.png)
 
 ## Future Enhancements
 
