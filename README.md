@@ -1,52 +1,35 @@
-# StockPilot – MERN Inventory Management System
+
+# StockPilot – Inventory Management System
 
 ## Project Overview
 
-StockPilot is a web-based inventory management application developed using the MERN stack. It helps users manage product records, track stock quantities, and monitor inventory value through a dashboard.
-
-The application supports complete CRUD (Create, Read, Update, Delete) operations with server-side validation and MongoDB data storage.
+StockPilot is a MERN stack-based inventory management application that allows users to manage product records efficiently. It provides functionality to add, view, update, and delete products with server-side validation and MongoDB database storage.
 
 ## Features
 
 - Add new products to the inventory.
 - View all available products.
 - Update existing product details.
-- Delete products with confirmation.
-- Prevent duplicate SKU entries.
-- Validate product names, prices, and quantities.
-- Display total product count.
-- Calculate total stock quantity.
-- Calculate total inventory value.
-- Refresh inventory data.
-- Display loading, success, and error messages.
+- Delete products from the inventory.
+- Prevent duplicate product SKUs.
+- Validate product details before saving.
+- Handle invalid requests and server errors.
+- Display inventory statistics, including total products and stock quantity.
+- Responsive dashboard interface.
 
 ## Technology Stack
 
-**Frontend**
+| Technology | Purpose |
+|---|---|
+| MongoDB Atlas | Cloud database |
+| Express.js | Backend framework |
+| React.js | Frontend library |
+| Node.js | JavaScript runtime |
+| Mongoose | MongoDB object modelling |
+| Axios | API communication |
+| CSS | Frontend styling |
 
-- React
-- Vite
-- JavaScript
-- CSS
-- Axios
-
-**Backend**
-
-- Node.js
-- Express.js
-- Mongoose
-
-**Database**
-
-- MongoDB Atlas
-
-**Development Tools**
-
-- Visual Studio Code
-- Git and GitHub
-- Code0
-
-## Project Architecture
+## Project Structure
 
 ```text
 StockPilot/
@@ -58,22 +41,29 @@ StockPilot/
 │   │   │   └── api.js
 │   │   ├── App.jsx
 │   │   ├── App.css
-│   │   └── main.jsx
-│   └── package.json
+│   │   ├── main.jsx
+│   │   └── index.css
+│   ├── package.json
+│   └── index.html
 │
 ├── server/
 │   ├── config/
 │   │   └── db.js
 │   ├── controllers/
 │   │   └── productController.js
-│   ├── middleware/
 │   ├── models/
 │   │   └── Product.js
 │   ├── routes/
 │   │   └── productRoutes.js
 │   ├── .env.example
-│   ├── server.js
-│   └── package.json
+│   ├── package.json
+│   └── server.js
+│
+├── screenshots/
+│   ├── 01-dashboard.png
+│   ├── 02-add-product.png
+│   ├── 03-update-product.png
+│   └── 04-validation.png
 │
 ├── .gitignore
 └── README.md
@@ -81,34 +71,30 @@ StockPilot/
 
 ## Installation and Setup
 
-### Prerequisites
-
-- Node.js and npm
-- MongoDB Atlas account
-- Git
-
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Krish123-prasa/StockPilot.git
 cd StockPilot
 ```
 
-### 2. Configure the backend
+### 2. Backend Setup
+
+Navigate to the server directory:
 
 ```bash
 cd server
 npm install
 ```
 
-Create a `.env` file inside the `server` directory:
+Create a `.env` file inside the `server` directory and configure:
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 ```
 
-Replace the placeholder with your own MongoDB Atlas connection string.
+Replace the placeholder with your MongoDB Atlas connection string.
 
 Start the backend:
 
@@ -116,13 +102,15 @@ Start the backend:
 npm run dev
 ```
 
-The backend runs at:
+The backend server runs at:
 
-`http://localhost:5000`
+```text
+http://localhost:5000
+```
 
-### 3. Configure the frontend
+### 3. Frontend Setup
 
-Open another terminal:
+Open another terminal and navigate to the client directory:
 
 ```bash
 cd client
@@ -130,137 +118,135 @@ npm install
 npm run dev
 ```
 
-The frontend runs at:
+The React application runs at the local URL provided by Vite, usually:
 
-`http://localhost:5173`
-
-### 4. Production build
-
-From the client directory:
-
-```bash
-npm run build
+```text
+http://localhost:5173
 ```
 
 ## API Endpoints
 
 Base URL: `http://localhost:5000/api/products`
 
-| Method | Endpoint | Description              |
-| ------ | -------- | ------------------------ |
-| POST   | `/`      | Create a product         |
-| GET    | `/`      | Retrieve all products    |
-| GET    | `/:id`   | Retrieve a product by ID |
-| PUT    | `/:id`   | Update a product         |
-| DELETE | `/:id`   | Delete a product         |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/` | Create a new product |
+| GET | `/` | Retrieve all products |
+| GET | `/:id` | Retrieve a product by ID |
+| PUT | `/:id` | Update an existing product |
+| DELETE | `/:id` | Delete a product |
+
+## Product Data Fields
+
+| Field | Description |
+|---|---|
+| name | Product name |
+| sku | Unique product identifier |
+| category | Product category |
+| price | Product price |
+| quantity | Available stock quantity |
+| description | Optional product description |
 
 ## Validation and Error Handling
 
-The backend implements:
+The application implements validation on the backend to maintain data integrity.
 
-- Required-field validation.
-- String-type validation.
-- Non-negative price validation.
-- Non-negative integer quantity validation.
-- MongoDB ObjectId validation.
-- Duplicate SKU detection.
-- Appropriate HTTP status codes for validation failures and missing records.
-- Error handling for database and server operations.
+- Product name, SKU, and category are required.
+- String fields must contain valid string values.
+- Price must be a non-negative number.
+- Quantity must be a non-negative integer.
+- Duplicate SKUs are rejected.
+- Invalid MongoDB ObjectIds are handled.
+- Non-existent products return a 404 response.
+- Invalid input returns an appropriate 400 response.
+- Duplicate SKU conflicts return a 409 response.
+- Unexpected server errors are handled with a 500 response.
 
 ## Testing and Verification
 
-The following operations were tested during development:
+The following operations and validation scenarios were tested:
 
-- Successfully created products.
-- Retrieved products from MongoDB.
-- Updated product prices and quantities.
-- Deleted products.
-- Rejected duplicate SKU values.
-- Rejected fractional quantities.
-- Rejected invalid product-name data.
-- Verified successful frontend production build using `npm run build`.
+- Successfully created a product.
+- Retrieved all products.
+- Retrieved an individual product using its ID.
+- Updated an existing product.
+- Deleted a product.
+- Verified duplicate SKU rejection.
+- Verified rejection of fractional stock quantities.
+- Verified rejection of invalid string field values.
+- Verified successful frontend production build.
 
-## Code0 Usage and Development Activities
+## Code0 AI-Assisted Development
 
-Code0 was used as an AI-assisted development and code-review tool during the project.
+Code0 was used as an AI-assisted development tool to review the application, identify potential issues, and improve code quality.
 
-### Activity 1: Product Schema Review
+### Task 1: Product Schema Review
 
-**Task:** Reviewed the Mongoose Product schema.
+**Code0 Contribution:**
+- Reviewed the Mongoose product schema.
+- Identified considerations involving unique SKU indexes, default quantity values, and fractional stock quantities.
 
-**Code0 contribution:**
+**Independent Verification and Outcome:**
+- Reviewed the suggestions against the application requirements.
+- Ensured quantity validation accepts only non-negative integers in the backend controller.
+- Verified duplicate SKU handling through MongoDB duplicate-key error handling.
 
-- Examined required fields and data types.
-- Identified the distinction between a unique index and application-level validation.
-- Highlighted quantity validation considerations.
+### Task 2: Backend Controller Review
 
-**Independent verification:** Verified the schema and checked how duplicate SKU errors were handled by the backend.
+**Code0 Contribution:**
+- Reviewed product CRUD controller functions.
+- Identified missing request-body validation and string type checks.
+- Suggested improvements to MongoDB ObjectId validation and duplicate SKU error handling.
 
-### Activity 2: Backend Controller Review
+**Independent Verification and Outcome:**
+- Implemented request-body and field-type validation.
+- Improved product ID validation.
+- Tested valid product creation, duplicate SKU rejection, fractional quantity rejection, and invalid field types.
 
-**Task:** Reviewed the Express product controller.
+### Task 3: Frontend Code Review
 
-**Code0 contribution:**
+**Code0 Contribution:**
+- Reviewed React state management and API handling.
+- Identified improvements related to loading states, repeated delete requests, API response validation, error messages, and form accessibility.
 
-- Identified missing request-body and string-type validation.
-- Recommended stricter MongoDB ObjectId validation.
-- Reviewed CRUD operations and error handling.
-
-**Independent implementation and verification:**
-
-- Implemented request-body validation.
-- Added string-type checks.
-- Improved ObjectId validation.
-- Tested valid product creation, duplicate SKU rejection, fractional quantity rejection, and invalid string data.
-
-### Activity 3: React Frontend Review
-
-**Task:** Reviewed the React dashboard and CRUD implementation.
-
-**Code0 contribution:**
-
-- Identified loading-state and refresh-handling improvements.
-- Highlighted misleading empty-state behavior after failed requests.
-- Recommended deletion progress handling and accessible form labels.
-- Reviewed inventory calculations and API integration.
-
-**Independent implementation and verification:**
-
-- Improved loading and refreshing states.
-- Added deletion progress handling.
-- Added accessible labels.
-- Improved error and success feedback.
+**Independent Verification and Outcome:**
+- Improved data-fetching state management using `useCallback`.
+- Added loading and refreshing indicators.
+- Added delete request handling to prevent repeated submissions.
+- Improved form labels and API response validation.
 - Verified the frontend using a production build.
-
-**Note:** Code0 recommendations were reviewed before implementation. The developer independently verified the relevant findings and tested the resulting changes.
 
 ## Screenshots
 
 ### 1. Main Dashboard
+
 ![StockPilot Dashboard](screenshots/01-dashboard.png)
 
 ### 2. Add Product
+
 ![Add Product](screenshots/02-add-product.png)
 
 ### 3. Update Product
+
 ![Update Product](screenshots/03-update-product.png)
 
 ### 4. Validation and Error Handling
+
 ![Validation](screenshots/04-validation.png)
 
 ## Future Enhancements
 
+- User authentication and authorization.
 - Product search and filtering.
-- Inventory pagination.
 - Low-stock alerts.
-- Product category management.
-- User authentication and role-based access.
-- Inventory reports and analytics.
+- Inventory analytics and reporting.
 
 ## Author
 
-Developed as a MERN Stack internship assignment.
+**Krishna Prasanna**
+
+GitHub: [Krish123-prasa](https://github.com/Krish123-prasa)
 
 ## License
 
-This project is available for educational and learning purposes.
+This project was developed as part of a MERN Stack Internship assignment.
